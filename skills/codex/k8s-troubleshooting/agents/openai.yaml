@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kubernetes 故障排查"
+  short_description: "从事件、容器日志和服务端点定位集群故障并验证修复效果"
+  default_prompt: "使用 $k8s-troubleshooting 排查当前 Kubernetes 异常，按证据优先级定位原因并给出最小修复。"

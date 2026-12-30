@@ -1,0 +1,4 @@
+interface:
+  display_name: "MySQL 运维与恢复"
+  short_description: "分析慢查询、锁等待与复制异常，核验备份链并规划安全恢复"
+  default_prompt: "使用 $mysql-ops 检查现有 MySQL 证据，给出故障判断、操作风险和验证办法。"

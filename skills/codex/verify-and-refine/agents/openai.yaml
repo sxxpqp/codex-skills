@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码验证与需求验收"
+  short_description: "写完代码先验证，对照需求修正优化，再次验证并逐项验收"
+  default_prompt: "使用 $verify-and-refine 完成当前编码任务，先验证再优化，复验后逐项对照最新需求交付。"

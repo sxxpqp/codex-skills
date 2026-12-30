@@ -1,0 +1,4 @@
+interface:
+  display_name: "生产 Shell 脚本"
+  short_description: "检查 Shell 自动化的幂等性、并发冲突、失败处理和回滚"
+  default_prompt: "使用 $shell-production 检查并改进此脚本，在隔离目录验证重复运行和失败路径。"

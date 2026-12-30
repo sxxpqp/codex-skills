@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darwin Result Card</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#888;padding:24px;font-family:Inter,-apple-system,"Segoe UI",sans-serif}
+  :root{
+    --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e2e2e2; --accent:#c2410c;
+  }
+  .card{width:960px;background:var(--bg);color:var(--fg);padding:48px 56px;border-radius:4px}
+  .theme-swiss{--bg:#faf7f2;--fg:#1c1917;--accent:#c2410c}
+  .theme-terminal{background:#0a0a0a;--bg:#0a0a0a;--fg:#d1fae5;--muted:#6ee7b7;--line:#1f2937;--accent:#34d399;font-family:ui-monospace,Menlo,monospace}
+  .theme-newspaper{--bg:#fdfcf7;--fg:#181818;--accent:#7f1d1d;font-family:Georgia,serif}
+  header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--accent);padding-bottom:16px;margin-bottom:32px}
+  .brand{font-size:20px;font-weight:700}
+  .brand span{color:var(--accent)}
+  .date{font-size:13px;color:var(--muted)}
+  .title{font-size:15px;color:var(--muted);margin-bottom:6px}
+  .skill-name{font-size:34px;font-weight:800;margin-bottom:32px;word-break:break-all}
+  .scores{display:flex;align-items:flex-end;gap:32px;margin-bottom:36px}
+  .score{display:flex;flex-direction:column}
+  .score .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .score .val{font-size:44px;font-weight:800;line-height:1.1}
+  .delta{font-size:24px;font-weight:700;color:var(--accent);padding-bottom:6px}
+  .dims{margin-bottom:32px}
+  .dim{display:grid;grid-template-columns:190px 1fr 46px;align-items:center;gap:12px;margin-bottom:9px;font-size:13px}
+  .dim .bar{background:var(--line);height:12px;border-radius:2px;position:relative;overflow:hidden}
+  .dim .bar i{position:absolute;left:0;top:0;height:100%;background:var(--accent)}
+  .dim .num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .improvements{border-top:1px solid var(--line);padding-top:24px;margin-bottom:28px}
+  .improvements h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+  .improvements li{list-style:none;padding:5px 0;font-size:14px}
+  footer{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <header>
+    <div class="brand">Darwin<span>.skill</span></div>
+    <div class="date" data-field="date">2026-10-15</div>
+  </header>
+  <div class="title">Optimized skill</div>
+  <div class="skill-name" data-field="skill-name">skill-name</div>
+  <div class="scores">
+    <div class="score"><span class="label">Before</span><span class="val" data-field="score-before">0</span></div>
+    <div class="score"><span class="label">After</span><span class="val" data-field="score-after">0</span></div>
+    <div class="delta" data-field="score-delta">+0</div>
+  </div>
+  <div class="dims">
+    <div class="dim"><span>1 Frontmatter</span><span class="bar"><i data-dim="1" style="width:0%"></i></span><span class="num" data-dim-num="1">0</span></div>
+    <div class="dim"><span>2 Workflow</span><span class="bar"><i data-dim="2" style="width:0%"></i></span><span class="num" data-dim-num="2">0</span></div>
+    <div class="dim"><span>3 Failure modes</span><span class="bar"><i data-dim="3" style="width:0%"></i></span><span class="num" data-dim-num="3">0</span></div>
+    <div class="dim"><span>4 Checkpoints</span><span class="bar"><i data-dim="4" style="width:0%"></i></span><span class="num" data-dim-num="4">0</span></div>
+    <div class="dim"><span>5 Specificity</span><span class="bar"><i data-dim="5" style="width:0%"></i></span><span class="num" data-dim-num="5">0</span></div>
+    <div class="dim"><span>6 Resources</span><span class="bar"><i data-dim="6" style="width:0%"></i></span><span class="num" data-dim-num="6">0</span></div>
+    <div class="dim"><span>7 Architecture</span><span class="bar"><i data-dim="7" style="width:0%"></i></span><span class="num" data-dim-num="7">0</span></div>
+    <div class="dim"><span>8 Measured result</span><span class="bar"><i data-dim="8" style="width:0%"></i></span><span class="num" data-dim-num="8">0</span></div>
+    <div class="dim"><span>9 Anti-patterns</span><span class="bar"><i data-dim="9" style="width:0%"></i></span><span class="num" data-dim-num="9">0</span></div>
+  </div>
+  <div class="improvements">
+    <h3>Key improvements</h3>
+    <ul>
+      <li data-field="improvement-1">--</li>
+      <li data-field="improvement-2">--</li>
+      <li data-field="improvement-3">--</li>
+    </ul>
+  </div>
+  <footer>
+    <div>Train your Skills like you train your models</div>
+    <div>github.com/alchaincyf/darwin-skill</div>
+  </footer>
+</div>
+<script>
+(function(){
+  var h = (location.hash || '').replace('#','');
+  var map = {swiss:'theme-swiss', terminal:'theme-terminal', newspaper:'theme-newspaper'};
+  document.body.classList.add(map[h] || 'theme-swiss');
+})();
+</script>
+</body>
+</html>
